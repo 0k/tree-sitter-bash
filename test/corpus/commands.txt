@@ -944,6 +944,42 @@ cmd <<<string >out
       (word))))
 
 ==========================================
+Arguments after a herestring that follows another redirect
+==========================================
+
+cmd >out <<<string arg
+
+cmd first >out second <<<string third 2>err fourth
+
+---
+
+(program
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word)))
+    redirect: (file_redirect
+      destination: (word))
+    redirect: (herestring_redirect
+      (word))
+    argument: (word))
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word))
+    redirect: (file_redirect
+      destination: (word)
+      destination: (word))
+    redirect: (herestring_redirect
+      (word))
+    argument: (word)
+    redirect: (file_redirect
+      descriptor: (file_descriptor)
+      destination: (word)
+      destination: (word))))
+
+==========================================
 Herestrings after compound statements
 ==========================================
 

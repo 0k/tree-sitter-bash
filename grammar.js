@@ -193,7 +193,12 @@ module.exports = grammar({
           repeat(choice(
             $.file_redirect,
             $.heredoc_redirect,
-            $.herestring_redirect,
+            // Words after this herestring are arguments of the command, as
+            // the words after the first destination of a `file_redirect` are.
+            prec.left(seq(
+              $.herestring_redirect,
+              repeat(field('argument', $._literal)),
+            )),
           )),
         )),
       ),

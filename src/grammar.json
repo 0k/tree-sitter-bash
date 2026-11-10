@@ -288,8 +288,28 @@
                               "name": "heredoc_redirect"
                             },
                             {
-                              "type": "SYMBOL",
-                              "name": "herestring_redirect"
+                              "type": "PREC_LEFT",
+                              "value": 0,
+                              "content": {
+                                "type": "SEQ",
+                                "members": [
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "herestring_redirect"
+                                  },
+                                  {
+                                    "type": "REPEAT",
+                                    "content": {
+                                      "type": "FIELD",
+                                      "name": "argument",
+                                      "content": {
+                                        "type": "SYMBOL",
+                                        "name": "_literal"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
                             }
                           ]
                         }
