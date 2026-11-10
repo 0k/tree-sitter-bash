@@ -944,6 +944,83 @@ cmd <<<string >out
       (word))))
 
 ==========================================
+Herestrings after compound statements
+==========================================
+
+{ read a; } <<<string
+
+( cmd ) <<<string
+
+for i in 1 2; do
+  cmd
+done <<<string
+
+for ((i=0; i<3; i++)); do
+  cmd
+done <<<string
+
+case $x in
+  a) cmd ;;
+esac <<<string
+
+---
+
+(program
+  (redirected_statement
+    (compound_statement
+      (command
+        (command_name
+          (word))
+        (word)))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (subshell
+      (command
+        (command_name
+          (word))))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (for_statement
+      (variable_name)
+      (number)
+      (number)
+      (do_group
+        (command
+          (command_name
+            (word)))))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (c_style_for_statement
+      (variable_assignment
+        (variable_name)
+        (number))
+      (binary_expression
+        (word)
+        (number))
+      (postfix_expression
+        (word))
+      (do_group
+        (command
+          (command_name
+            (word)))))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (case_statement
+      (simple_expansion
+        (variable_name))
+      (case_item
+        (word)
+        (command
+          (command_name
+            (word)))))
+    (herestring_redirect
+      (word))))
+
+==========================================
 Subscripts
 ==========================================
 

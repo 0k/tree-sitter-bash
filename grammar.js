@@ -198,7 +198,15 @@ module.exports = grammar({
         )),
       ),
       seq(
-        field('body', choice($.if_statement, $.while_statement)),
+        field('body', choice(
+          $.if_statement,
+          $.while_statement,
+          $.for_statement,
+          $.c_style_for_statement,
+          $.case_statement,
+          $.compound_statement,
+          $.subshell,
+        )),
         $.herestring_redirect,
       ),
       field('redirect', repeat1($._redirect)),
