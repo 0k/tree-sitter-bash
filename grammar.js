@@ -182,10 +182,18 @@ module.exports = grammar({
     redirected_statement: $ => prec.dynamic(-1, prec.right(-1, choice(
       seq(
         field('body', $._statement),
-        field('redirect', choice(
-          repeat1(choice(
+        // A herestring may follow the first redirect, but may not be the
+        // first one: `cmd <<<x` must stay a `command` with a herestring
+        // argument, so `<<<` must not be able to follow a complete `command`.
+        field('redirect', seq(
+          choice(
             $.file_redirect,
             $.heredoc_redirect,
+          ),
+          repeat(choice(
+            $.file_redirect,
+            $.heredoc_redirect,
+            $.herestring_redirect,
           )),
         )),
       ),

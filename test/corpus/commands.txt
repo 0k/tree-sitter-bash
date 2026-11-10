@@ -870,6 +870,80 @@ cmd <<<string arg
       (word))))
 
 ==========================================
+Herestrings after other redirects
+==========================================
+
+cmd >out <<<string
+
+cmd 2>&1 <<<string
+
+if cmd >/dev/null 2>&1 <<<"$t"; then
+  echo ok
+fi
+
+cmd >out <<<string 2>err
+
+cmd <<<string >out
+
+---
+
+(program
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (word))
+    (herestring_redirect
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (file_descriptor)
+      (number))
+    (herestring_redirect
+      (word)))
+  (if_statement
+    (redirected_statement
+      (command
+        (command_name
+          (word)))
+      (file_redirect
+        (word))
+      (file_redirect
+        (file_descriptor)
+        (number))
+      (herestring_redirect
+        (string
+          (simple_expansion
+            (variable_name)))))
+    (command
+      (command_name
+        (word))
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (file_redirect
+      (word))
+    (herestring_redirect
+      (word))
+    (file_redirect
+      (file_descriptor)
+      (word)))
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (herestring_redirect
+        (word)))
+    (file_redirect
+      (word))))
+
+==========================================
 Subscripts
 ==========================================
 
