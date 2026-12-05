@@ -1047,6 +1047,31 @@ grep ^${var}$
         (variable_name)))))
 
 ================================================================================
+Empty command substitutions
+================================================================================
+
+echo "a ``x`` b"
+echo `` $()
+
+--------------------------------------------------------------------------------
+
+(program
+  (command
+    (command_name
+      (word))
+    (string
+      (string_content)
+      (command_substitution)
+      (string_content)
+      (command_substitution)
+      (string_content)))
+  (command
+    (command_name
+      (word))
+    (command_substitution)
+    (command_substitution)))
+
+================================================================================
 Command substitutions
 ================================================================================
 

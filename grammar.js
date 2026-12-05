@@ -1156,7 +1156,12 @@ module.exports = grammar({
     command_substitution: $ => choice(
       seq('$(', $._statements, ')'),
       seq('$(', field('redirect', $.file_redirect), ')'),
+      // `$()` and two backticks run nothing and expand to nothing.
+      seq('$(', ')'),
       prec(1, seq('`', $._statements, '`')),
+      // Lexed as one token: two tokens let the second backtick open a
+      // nested substitution.
+      token(prec(1, '``')),
       seq('$`', $._statements, '`'),
     ),
 
