@@ -564,17 +564,34 @@ module.exports = grammar({
       field('descriptor', optional($.file_descriptor)),
       choice('<<', '<<-'),
       $.heredoc_start,
+      // The rest of the start line: arguments and redirects in any order,
+      // then a pipe, a `&&`/`||` list, or a `;`/`&` and the next statement,
+      // as after any other command.
       optional(choice(
-        alias($._heredoc_pipeline, $.pipeline),
         seq(
-          field('redirect', repeat1($._redirect)),
-          optional($._heredoc_expression),
+          repeat1(choice(
+            field('argument', $._literal),
+            field('redirect', $._redirect),
+          )),
+          optional($._heredoc_continuation),
         ),
-        $._heredoc_expression,
-        $._heredoc_command,
+        $._heredoc_continuation,
       )),
       /\n/,
       choice($._heredoc_body, $._simple_heredoc_body),
+    ),
+
+    _heredoc_continuation: $ => choice(
+      alias($._heredoc_pipeline, $.pipeline),
+      $._heredoc_expression,
+      $._heredoc_sequence,
+    ),
+
+    // `cat <<EOF; echo x` and `cat <<EOF &`: the body still starts on the
+    // next line, so the statements of the start line are held here.
+    _heredoc_sequence: $ => seq(
+      field('operator', choice(';', '&')),
+      optional(field('right', $._statement)),
     ),
 
     _heredoc_pipeline: $ => seq(
@@ -586,8 +603,6 @@ module.exports = grammar({
       field('operator', choice('||', '&&')),
       field('right', $._statement),
     ),
-
-    _heredoc_command: $ => repeat1(field('argument', $._literal)),
 
     _heredoc_body: $ => seq(
       $.heredoc_body,

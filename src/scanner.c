@@ -170,9 +170,13 @@ static bool advance_word(TSLexer *lexer, String *unquoted_word) {
         advance(lexer);
     }
 
+    // An unquoted word ends at a blank or at an operator character, as the
+    // delimiter in `cat <<EOF; echo x` or `cat <<EOF|grep a` is `EOF`.
     while (lexer->lookahead &&
            !(quote ? lexer->lookahead == quote || lexer->lookahead == '\r' || lexer->lookahead == '\n'
-                   : iswspace(lexer->lookahead))) {
+                   : iswspace(lexer->lookahead) || lexer->lookahead == ';' || lexer->lookahead == '&' ||
+                         lexer->lookahead == '|' || lexer->lookahead == '<' || lexer->lookahead == '>' ||
+                         lexer->lookahead == '(' || lexer->lookahead == ')')) {
         if (lexer->lookahead == '\\') {
             advance(lexer);
             if (!lexer->lookahead) {
