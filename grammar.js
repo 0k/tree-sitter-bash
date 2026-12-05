@@ -705,7 +705,8 @@ module.exports = grammar({
         ['^', PREC.BITWISE_XOR],
         ['&', PREC.BITWISE_AND],
         [choice('==', '!='), PREC.EQUALITY],
-        [choice('<', '>', '<=', '>='), PREC.COMPARE],
+        // `\<` and `\>` compare strings in `[ ]`, where `<` would redirect.
+        [choice('<', '>', '<=', '>=', '\\<', '\\>'), PREC.COMPARE],
         [$.test_operator, PREC.TEST],
         [choice('<<', '>>'), PREC.SHIFT],
         [choice('+', '-'), PREC.ADD],
