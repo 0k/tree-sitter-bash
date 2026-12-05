@@ -217,8 +217,13 @@
             "name": "case_statement"
           },
           {
-            "type": "SYMBOL",
-            "name": "list"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_pipeline_list"
+            },
+            "named": true,
+            "value": "list"
           },
           {
             "type": "SYMBOL",
@@ -291,8 +296,13 @@
           "name": "case_statement"
         },
         {
-          "type": "SYMBOL",
-          "name": "list"
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_pipeline_list"
+          },
+          "named": true,
+          "value": "list"
         },
         {
           "type": "SYMBOL",
@@ -2184,6 +2194,40 @@
             "name": "_statement"
           }
         ]
+      }
+    },
+    "_pipeline_list": {
+      "type": "PREC_DYNAMIC",
+      "value": -2,
+      "content": {
+        "type": "PREC_LEFT",
+        "value": -1,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_statement"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "&&"
+                },
+                {
+                  "type": "STRING",
+                  "value": "||"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_statement"
+            }
+          ]
+        }
       }
     },
     "negated_command": {
@@ -7246,6 +7290,10 @@
     ],
     [
       "pipeline"
+    ],
+    [
+      "list",
+      "_pipeline_list"
     ]
   ],
   "precedences": [],

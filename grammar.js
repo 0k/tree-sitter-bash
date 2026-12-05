@@ -52,6 +52,7 @@ module.exports = grammar({
     [$.redirected_statement, $.command_substitution],
     [$.function_definition, $.command_name],
     [$.pipeline],
+    [$.list, $._pipeline_list],
   ],
 
   inline: $ => [
@@ -174,7 +175,9 @@ module.exports = grammar({
       $.while_statement,
       $.if_statement,
       $.case_statement,
-      $.list,
+      // `a | b && c` is `(a | b) && c`; the reading with a list as pipeline
+      // element also let `c` in `a | b | c` take the next line's words.
+      alias($._pipeline_list, $.list),
       $.compound_statement,
       $.function_definition,
       $.subshell,
@@ -196,7 +199,7 @@ module.exports = grammar({
       $.while_statement,
       $.if_statement,
       $.case_statement,
-      $.list,
+      alias($._pipeline_list, $.list),
       $.compound_statement,
       $.function_definition,
       $.subshell,
@@ -475,6 +478,15 @@ module.exports = grammar({
       choice('&&', '||'),
       $._statement,
     )),
+
+    // `list` where bash never reads one: as an element of a pipeline, or as
+    // what a redirect follows (`a && b >f` redirects `b` alone).  These
+    // readings cost more than the one bash makes.
+    _pipeline_list: $ => prec.dynamic(-2, prec.left(-1, seq(
+      $._statement,
+      choice('&&', '||'),
+      $._statement,
+    ))),
 
     // Commands
 
