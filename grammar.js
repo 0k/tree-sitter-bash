@@ -537,9 +537,10 @@ module.exports = grammar({
         repeat(choice(
           field('argument', $._literal),
           field('argument', alias($._bare_dollar, '$')),
+          // `==` and `=~` may also stand alone (`echo ==`).
           field('argument', seq(
             choice('=~', '=='),
-            choice($._literal, $.regex),
+            optional(choice($._literal, $.regex)),
           )),
           field('redirect', $.herestring_redirect),
         )),

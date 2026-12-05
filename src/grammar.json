@@ -2515,12 +2515,20 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "SYMBOL",
-                                "name": "_literal"
+                                "type": "CHOICE",
+                                "members": [
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "_literal"
+                                  },
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "regex"
+                                  }
+                                ]
                               },
                               {
-                                "type": "SYMBOL",
-                                "name": "regex"
+                                "type": "BLANK"
                               }
                             ]
                           }
