@@ -65,6 +65,7 @@ module.exports = grammar({
     $._special_variable_name,
     $._c_word,
     $._statement_not_subshell,
+    $._redirected_body,
     $._redirect,
   ],
 
@@ -179,9 +180,39 @@ module.exports = grammar({
       $.subshell,
     )),
 
+    // What a redirect may follow, apart from a pipeline (see
+    // `redirected_statement`): `_statement_not_pipeline` without its precedence.
+    _redirected_body: $ => choice(
+      $.redirected_statement,
+      $.variable_assignment,
+      $.variable_assignments,
+      $.command,
+      $.declaration_command,
+      $.unset_command,
+      $.test_command,
+      $.negated_command,
+      $.for_statement,
+      $.c_style_for_statement,
+      $.while_statement,
+      $.if_statement,
+      $.case_statement,
+      $.list,
+      $.compound_statement,
+      $.function_definition,
+      $.subshell,
+    ),
+
     redirected_statement: $ => prec.dynamic(-1, prec.right(-1, choice(
       seq(
-        field('body', $._statement),
+        // A redirect after a pipeline belongs to its last command, so the
+        // reading where only that command is redirected is preferred.  The
+        // other reading also let `b | c` in `a | b | c` run on past a
+        // newline when the next line ended with a redirect, which took that
+        // line's command as arguments of `c`.
+        field('body', choice(
+          $._redirected_body,
+          prec.dynamic(-2, $.pipeline),
+        )),
         // A herestring may follow the first redirect, but may not be the
         // first one: `cmd <<<x` must stay a `command` with a herestring
         // argument, so `<<<` must not be able to follow a complete `command`.

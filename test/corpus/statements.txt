@@ -38,6 +38,57 @@ cat baz | head -n 1
       argument: (number))))
 
 ================================================================================
+A long pipeline ends at the newline before a redirected command
+================================================================================
+
+a | b | c
+d e >f
+
+a | b | c
+d >f | e
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word))))
+  (redirected_statement
+    (command
+      (command_name
+        (word))
+      (word))
+    (file_redirect
+      (word)))
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word))))
+  (pipeline
+    (redirected_statement
+      (command
+        (command_name
+          (word)))
+      (file_redirect
+        (word)))
+    (command
+      (command_name
+        (word)))))
+
+================================================================================
 Lists
 ================================================================================
 
