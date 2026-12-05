@@ -613,10 +613,17 @@ module.exports = grammar({
       choice($._heredoc_body, $._simple_heredoc_body),
     ),
 
+    // After a pipe or a list, more statements may follow on the start line,
+    // each after a `;` or `&`: `cat <<EOF | tail; git log -1`.
     _heredoc_continuation: $ => choice(
-      alias($._heredoc_pipeline, $.pipeline),
-      $._heredoc_expression,
-      $._heredoc_sequence,
+      seq(
+        choice(
+          alias($._heredoc_pipeline, $.pipeline),
+          $._heredoc_expression,
+        ),
+        repeat($._heredoc_sequence),
+      ),
+      repeat1($._heredoc_sequence),
     ),
 
     // `cat <<EOF; echo x` and `cat <<EOF &`: the body still starts on the

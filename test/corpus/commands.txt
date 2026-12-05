@@ -655,6 +655,75 @@ EOF
       (heredoc_body)
       (heredoc_end))))
 
+==========================================
+Heredocs with several statements after the delimiter
+==========================================
+
+cat <<E | grep x; echo y
+a
+E
+
+cat <<E && echo y; echo z
+a
+E
+
+cat <<E; echo y; echo z
+a
+E
+
+---
+
+(program
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (heredoc_redirect
+      (heredoc_start)
+      (pipeline
+        (command
+          (command_name
+            (word))
+          (word)))
+      (command
+        (command_name
+          (word))
+        (word))
+      (heredoc_body)
+      (heredoc_end)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (heredoc_redirect
+      (heredoc_start)
+      (command
+        (command_name
+          (word))
+        (word))
+      (command
+        (command_name
+          (word))
+        (word))
+      (heredoc_body)
+      (heredoc_end)))
+  (redirected_statement
+    (command
+      (command_name
+        (word)))
+    (heredoc_redirect
+      (heredoc_start)
+      (command
+        (command_name
+          (word))
+        (word))
+      (command
+        (command_name
+          (word))
+        (word))
+      (heredoc_body)
+      (heredoc_end))))
+
 ======================================
 Heredocs with escaped expansions
 ======================================
