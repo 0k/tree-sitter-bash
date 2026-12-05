@@ -357,6 +357,19 @@ static bool scan_heredoc_content(Scanner *scanner, TSLexer *lexer, enum TokenTyp
 }
 
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+    // A newline that ends a statement, checked before anything advances.
+    // Left to the internal lexer, a newline followed by a backslash was
+    // skipped as blank and joined to the word that follows: `echo a` then
+    // `\rm x` read as `echo 'a\n\rm' x`.
+    if (valid_symbols[NEWLINE] && lexer->lookahead == '\n' && !valid_symbols[HEREDOC_BODY_BEGINNING] &&
+        !valid_symbols[SIMPLE_HEREDOC_BODY] && !valid_symbols[HEREDOC_CONTENT] && !valid_symbols[HEREDOC_END] &&
+        !valid_symbols[EXTGLOB_PATTERN] &&
+        !in_error_recovery(valid_symbols)) {
+        advance(lexer);
+        lexer->result_symbol = NEWLINE;
+        return true;
+    }
+
     if (valid_symbols[CONCAT] && !in_error_recovery(valid_symbols)) {
         if (!(lexer->lookahead == 0 || iswspace(lexer->lookahead) || lexer->lookahead == '>' ||
               lexer->lookahead == '<' || lexer->lookahead == ')' || lexer->lookahead == '(' ||
