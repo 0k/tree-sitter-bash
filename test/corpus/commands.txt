@@ -451,6 +451,37 @@ EOF
       (heredoc_body)
       (heredoc_end))))
 
+==========================================
+Redirects after a lone dash argument
+==========================================
+
+cat - <<EOF
+a
+EOF
+
+cat - 2>err
+
+---
+
+(program
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word))
+    redirect: (heredoc_redirect
+      (heredoc_start)
+      (heredoc_body)
+      (heredoc_end)))
+  (redirected_statement
+    body: (command
+      name: (command_name
+        (word))
+      argument: (word))
+    redirect: (file_redirect
+      descriptor: (file_descriptor)
+      destination: (word))))
+
 ======================================
 Heredocs with escaped expansions
 ======================================

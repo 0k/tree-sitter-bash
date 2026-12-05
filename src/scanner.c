@@ -535,6 +535,18 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
                 lexer->result_symbol = EXTGLOB_PATTERN;
                 return true;
             }
+            // The `-` is consumed, and no token scanned below may hold a
+            // space: going on would swallow `- ` into the next one, as
+            // `cmd - <<EOF` lost its `-` argument into the `<<`.
+            if (iswspace(lexer->lookahead)) {
+                // Where a pattern is expected (`[[ $x = - ]]`), the `-` is
+                // that pattern; anywhere else the word is lexed internally.
+                if (valid_symbols[REGEX] || valid_symbols[REGEX_NO_SPACE]) {
+                    lexer->result_symbol = valid_symbols[REGEX] ? REGEX : REGEX_NO_SPACE;
+                    return true;
+                }
+                return false;
+            }
         }
 
         if (valid_symbols[BARE_DOLLAR] && !in_error_recovery(valid_symbols) && scan_bare_dollar(lexer)) {
