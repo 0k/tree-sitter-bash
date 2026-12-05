@@ -937,6 +937,29 @@ some-command ${foo:+--arg <(printf '%s\n' "$foo")}
                 (variable_name)))))))))
 
 ================================================================================
+Numbers with a base given by a simple expansion
+================================================================================
+
+echo $((10#$d + 1)) $((16#$h))
+
+--------------------------------------------------------------------------------
+
+(program
+  (command
+    (command_name
+      (word))
+    (arithmetic_expansion
+      (binary_expression
+        (number
+          (simple_expansion
+            (variable_name)))
+        (number)))
+    (arithmetic_expansion
+      (number
+        (simple_expansion
+          (variable_name))))))
+
+================================================================================
 Variable Expansions: Regex
 ================================================================================
 
