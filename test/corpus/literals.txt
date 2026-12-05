@@ -1095,6 +1095,34 @@ echo `` $()
     (command_substitution)))
 
 ================================================================================
+Words ending with a dollar sign before an operator
+================================================================================
+
+grep org$; ls | grep x$ | wc -l
+
+--------------------------------------------------------------------------------
+
+(program
+  (command
+    (command_name
+      (word))
+    (concatenation
+      (word)))
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (command_name
+        (word))
+      (concatenation
+        (word)))
+    (command
+      (command_name
+        (word))
+      (word))))
+
+================================================================================
 Command substitutions
 ================================================================================
 

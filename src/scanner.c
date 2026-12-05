@@ -205,7 +205,10 @@ static inline bool scan_bare_dollar(TSLexer *lexer) {
         advance(lexer);
         lexer->result_symbol = BARE_DOLLAR;
         lexer->mark_end(lexer);
-        return iswspace(lexer->lookahead) || lexer->eof(lexer) || lexer->lookahead == '\"';
+        // A `$` ends a word before a blank, a quote or an operator (`org$;`).
+        return iswspace(lexer->lookahead) || lexer->eof(lexer) || lexer->lookahead == '\"' ||
+               lexer->lookahead == ';' || lexer->lookahead == '|' || lexer->lookahead == '&' ||
+               lexer->lookahead == ')' || lexer->lookahead == '<' || lexer->lookahead == '>';
     }
 
     return false;
