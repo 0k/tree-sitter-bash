@@ -162,6 +162,28 @@ for f in a; do echo ==; done
           (word))))))
 
 ================================================================================
+Pipeline elements starting with an assignment and a redirect
+================================================================================
+
+a | x=1 >f b
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name
+        (word)))
+    (command
+      (variable_assignment
+        (variable_name)
+        (number))
+      (file_redirect
+        (word))
+      (command_name
+        (word)))))
+
+================================================================================
 Lists
 ================================================================================
 

@@ -48,6 +48,7 @@ module.exports = grammar({
   conflicts: $ => [
     [$._expression, $.command_name],
     [$.command, $.variable_assignments],
+    [$._statement_not_pipeline, $.command],
     [$.redirected_statement, $.command],
     [$.redirected_statement, $.command_substitution],
     [$.function_definition, $.command_name],
@@ -161,7 +162,7 @@ module.exports = grammar({
       $.function_definition,
     ),
 
-    _statement_not_pipeline: $ => prec(1, choice(
+    _statement_not_pipeline: $ => choice(
       $.redirected_statement,
       $.variable_assignment,
       $.variable_assignments,
@@ -181,7 +182,7 @@ module.exports = grammar({
       $.compound_statement,
       $.function_definition,
       $.subshell,
-    )),
+    ),
 
     // What a redirect may follow, apart from a pipeline (see
     // `redirected_statement`): `_statement_not_pipeline` without its precedence.
